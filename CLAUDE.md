@@ -161,6 +161,9 @@ The repository root is an **addons directory**: the module lives in
 
 ## Conventions
 
+- **Changelog**: `CHANGELOG.md` in the repository root, the same file on both
+  branches. Every version gets an entry; anything an existing installation or a
+  connected client can notice goes under *Changed behaviour*.
 - Protocol logic goes into `mcpcore` (with a pytest test); what needs Odoo goes
   into the models. The controller only decides whether a request may be answered
   and translates HTTP.
