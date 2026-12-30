@@ -16,8 +16,9 @@ http on localhost): Claude Code 2.1.358 with the `.mcp.json` form below, and the
 MCP Inspector 2.21.0 (`npx @modelcontextprotocol/inspector --cli <url>
 --transport http --method tools/list --header "Authorization: Bearer <API_KEY>"`).
 Claude Code, Claude Desktop and claude.ai were also connected to an Odoo 19.0 over
-https, without a reverse proxy.
-**The other clients have not been tried.** All configurations follow the vendors'
+https with OAuth (`docs/oauth.md`), without a reverse proxy.
+**The other configurations have not been tried**, among them Claude Desktop and
+claude.ai with an API key. They follow the vendors'
 documentation as read on 2026-12-30. Clients change quickly; where a snippet
 does not work, check the vendor's current page.
 

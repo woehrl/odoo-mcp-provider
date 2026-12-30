@@ -10,8 +10,9 @@ It needs the module `odoo_oidc_provider` (OpenID Connect Provider, repository
 `odoo-oidc-provider`: 18.0.1.11.0 or 19.0.1.9.0, or later), which is the authorization server. Both
 run in the same database.
 
-**Status (2026-12-30):** the tests play the client over HTTP on Odoo 18 and 19. Not yet tried
-with a real client.
+**Status (2026-12-30):** the tests play the client over HTTP on Odoo 18 and 19. Claude Code,
+Claude Desktop and claude.ai signed in to an Odoo 19.0 and worked with it, over https without
+a reverse proxy. Not yet tried: other clients, and a real client with Odoo 18.0.
 
 ## Setup
 

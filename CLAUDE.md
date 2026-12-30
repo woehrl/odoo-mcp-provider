@@ -15,8 +15,8 @@ limited further by what an administrator exposes. Start with `README.md`, `docs/
   pip-audit pass.
 - **Checked with real clients**: Claude Code 2.1.358 and the MCP Inspector
   2.21.0 against Odoo 18 and 19 in Docker over plain http; Claude Code, Claude
-  Desktop and claude.ai against Odoo 19 over https without a proxy (by the
-  maintainer). Not part of the repository; repeat it after changes to the
+  Desktop and claude.ai with OAuth against Odoo 19 over https without a proxy
+  (by the maintainer). Not part of the repository; repeat it after changes to the
   protocol core or the tool schemas.
 - **Reviewed** for security and for protocol and correctness. The findings are
   fixed and tested; `docs/security.md` records what is deliberately left open.
@@ -52,8 +52,7 @@ limited further by what an administrator exposes. Start with `README.md`, `docs/
   repository) that were issued for this server. `odoo_mcp_provider` itself only
   got the two methods it extends, `_user_of_token()` and `_challenge()` in
   `models/server.py`. Its tests need both repositories on the addons path and
-  `PyJWT`; GitHub Actions does not run them. Not tried with a real client. See
-  `docs/oauth.md`.
+  `PyJWT`; GitHub Actions does not run them. See `docs/oauth.md`.
 - **Not verified**: a TLS proxy with `proxy_mode`, multi-database hosts, real
   parallel load.
 - There is no `20.0` branch on purpose: Odoo 20 Enterprise ships its own MCP

@@ -25,8 +25,9 @@ proxy.
   http on localhost): Claude Code 2.1.358 and the MCP Inspector 2.21.0. They
   listed the tools, searched, aggregated, created and changed contacts, and got
   the expected refusals; the calls appeared in the audit log.
-- Claude Code, Claude Desktop and claude.ai were connected to an Odoo 19.0 over
-  https, without a reverse proxy in front of Odoo, and worked.
+- Claude Code, Claude Desktop and claude.ai were connected to an Odoo 19.0 with
+  OAuth (`odoo_mcp_oidc`), over https without a reverse proxy in front of Odoo,
+  and worked.
 - The code was reviewed three times, for security and for protocol conformance
   and correctness; the findings are fixed and covered by tests.
 - GitHub Actions runs all checks on both branches, including the Odoo tests in
@@ -40,7 +41,7 @@ What has not happened yet:
 - Operation behind a TLS proxy with `proxy_mode` (a test simulates the proxy
   headers).
 - The clients in `docs/clients.md` other than those above; Claude Desktop and
-  claude.ai with Odoo 18.0.
+  claude.ai with an API key; OAuth with a real client on Odoo 18.0.
 - The MCP conformance suite, a server with several databases and real parallel
   load.
 
