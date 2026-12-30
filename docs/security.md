@@ -341,8 +341,9 @@ module.
 
 ## Authentication and transport
 
-- The only credential is `Authorization: Bearer <API key>`, with an MCP key (see
-  above). Keys with any other scope are refused, general keys unless **Accept
+- The only credential of this module is `Authorization: Bearer <API key>`, with an
+  MCP key (see above). The optional module `odoo_mcp_oidc` adds OAuth access tokens
+  made for this server; what it checks is in `docs/oauth.md`. Keys with any other scope are refused, general keys unless **Accept
   General API Keys** is on.
 - **API keys bypass two-factor authentication.** That is how Odoo API keys work.
 - Keys expire as Odoo dictates. A user who is not an administrator must give an

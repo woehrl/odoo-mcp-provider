@@ -63,7 +63,7 @@ A request passes these checks in this order; the first that fails answers.
 | 2 | `Origin` header absent, equal to the request's own origin (scheme and `Host`), or listed in *Allowed Origins* | 403 |
 | 3 | `OPTIONS` (CORS preflight) | 204 with the `Access-Control-Allow-*` headers, no further checks |
 | 4 | method is `POST` | 405 with `Allow: POST` |
-| 5 | Bearer token is a valid API key (`res.users.apikeys`) of an active user with the scope `odoo_mcp`, or, if *Accept General API Keys* is on, without scope; tokens longer than 200 characters are not looked up | 401 with `WWW-Authenticate: Bearer` |
+| 5 | Bearer token is a valid API key (`res.users.apikeys`) of an active user with the scope `odoo_mcp`, or, if *Accept General API Keys* is on, without scope; tokens longer than 200 characters are not looked up. Both come from `odoo_mcp.server` (`_user_of_token()`, `_challenge()`), which the module `odoo_mcp_oidc` extends by OAuth access tokens (`docs/oauth.md`) | 401 with `WWW-Authenticate: Bearer` |
 | 6 | the user is internal and member of `odoo_mcp_provider.group_mcp_user` | 403 |
 | 7 | `Content-Type: application/json` | 415 |
 | 8 | everything else | `mcpcore.McpServer.handle()` |
