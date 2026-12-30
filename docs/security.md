@@ -158,11 +158,27 @@ If one of them is hidden or has a sensitive name, the condition is refused with
 a hint to filter on one field instead (`partner_id.name`); otherwise the answer
 would tell whether the hidden field contains a text.
 
+Some models search by name in code of their own instead of a list of fields:
+a product also matches by its internal reference and its barcode. Which fields
+such code reads cannot be told from outside. A model **with hidden fields and a
+name search of its own** therefore gets no search by name at all (*Denied*, "Search
+by name on a model with hidden fields and a name search of its own"); conditions
+on single fields and on IDs work as usual. Without hidden fields nothing changes.
+Contacts are the exception that is known to be harmless: their own code searches
+the listed fields only (and adds the contacts below a match), so they keep the
+search by name. A module that changes the name search of contacts again brings
+code of its own, and the rule applies.
+A field with a sensitive name is not covered by this rule: it is only kept out of
+a search by name where Odoo lists the fields.
+
 What it does not cover:
 
 - Values Odoo derives from the field stay visible: the display name, computed
   fields that are not declared as related, and whatever an allowed method
   returns.
+- The order of records can depend on a hidden field: the default order of the
+  model itself, and the order of a related model when records are sorted by a
+  many2one. The values are not returned, but which record comes first is.
 - `id` and `display_name` cannot be hidden.
 - The list belongs to the entry. A model that is only readable because **Read
   Unlisted Models** is on has no entry and so no hidden fields: list it.

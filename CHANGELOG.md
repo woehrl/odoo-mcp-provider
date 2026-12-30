@@ -6,6 +6,26 @@ client can notice after the update. The version numbers are those of the manifes
 without the Odoo series in front (`18.0.`, `19.0.`). Earlier versions are in the git
 history only.
 
+## odoo_mcp_provider 1.1.1 (2026-12-30)
+
+### Fixed
+
+- **Hidden Fields could be probed through a search by name** on models that search
+  by name in code of their own. `product.product`, for example, also matches by
+  internal reference and barcode: with `barcode` hidden, a condition such as
+  `["product_id", "ilike", "4006"]` or one on `display_name` still told whether a
+  product has that barcode. Such a model now gets no search by name at all while it
+  has hidden fields.
+
+### Changed behaviour
+
+- On a model that has **Hidden Fields** and its own name search (products, and
+  whatever else overrides `_search_display_name`), conditions that name a record by
+  text (`["product_id", "ilike", "x"]`, `["display_name", "=", "x"]`) are refused
+  with a hint to filter on one field instead. Models without hidden fields are not
+  affected, and neither are contacts (`res.partner`), whose name search looks into
+  the listed fields only, unless another module overrides it.
+
 ## odoo_mcp_provider 1.1.0, odoo_mcp_oidc 1.0.0 (2026-12-30)
 
 ### Added

@@ -43,6 +43,7 @@ Tools that change data (the last four) cannot be called inside a JSON-RPC batch.
 | `The field 'password' of res.users is not available: it may hold a password, key or token.` | sensitive field name |
 | `The field 'vat' of res.partner is not available: the administrator has hidden it.` | the field is listed under *Hidden Fields* of the model's entry in *Exposed Models* |
 | `A search by the name of res.partner also looks into its field 'vat', which is not available. Filter on one field instead, for example partner_id.name.` | a condition that names a record by text (`["partner_id", "ilike", "x"]` or one on `display_name`) while one of the fields Odoo searches for a name is hidden or sensitive |
+| `A search by the name of product.product is not available: this model looks into fields of its own choice for it, and the administrator has hidden some of its fields. Filter on one field instead, for example product_id.name.` | a condition that names a record by text on a model that has *Hidden Fields* and searches by name in code of its own (products also match by reference and barcode) |
 | `res.partner has no field 'x'. Use describe_model to see its fields.` | unknown field, or one the user may not see |
 | `The limit of 120 calls per minute is reached. Wait a minute before the next call.` | rate limit |
 | an Odoo error message | access rights, record rules, validation, business rules, database constraints |

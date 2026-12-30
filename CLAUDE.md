@@ -32,7 +32,13 @@ limited further by what an administrator exposes. Start with `README.md`, `docs/
   18.0 and 19.0 afterwards.
 - **Hidden Fields** (`odoo_mcp.model.hidden_fields`): an administrator hides
   single fields of an exposed model. `_check_field` treats them like sensitive
-  fields; there is no second place that decides this.
+  fields; there is no second place that decides this. A search by name is kept
+  from reaching them in `_check_name_search`: by the fields Odoo lists, and by
+  refusing it on a model that has hidden fields and defines
+  `_search_display_name` itself (`_searches_names_itself`; contacts excepted,
+  see `LISTED_FIELDS_NAME_SEARCHES`). **The test for this last rule
+  (`test_hidden_fields_and_a_name_search_of_the_model_itself`, 2026-12-30) has
+  not been run yet.**
 - **Names**: module `odoo_mcp_provider`, repository and server name told to
   clients `odoo-mcp-provider`, app and menu *MCP Server* (what users look for),
   models, system parameters and the scope of the keys `odoo_mcp`.

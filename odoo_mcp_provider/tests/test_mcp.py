@@ -1344,6 +1344,43 @@ class TestMcpTools(McpCase):
         answer = self._ok("read_records", model="res.partner", ids=contact.ids, fields=["ref", "vat"])
         self.assertEqual(answer["records"], [{"id": contact.id, "ref": "MCP-REF", "vat": "DE123456789"}])
 
+    def test_hidden_fields_and_a_name_search_of_the_model_itself(self):
+        """Code that searches by name may read any field: product.product looks into the barcode."""
+        partners = self._expose("res.partner", hidden_fields="city")
+        self._expose("res.partner.bank")
+        contact = self.contacts[0]
+        contact.city = "Zanzibar"
+        by_name = (
+            ("res.partner", [["display_name", "=", "Zanzibar"]]),
+            ("res.partner", [["parent_id", "ilike", "Zanz"]]),
+            ("res.partner.bank", [["partner_id", "ilike", "Zanz"]]),
+            ("res.partner.bank", [["partner_id.display_name", "ilike", "Zanz"]]),
+        )
+        # city is not among the fields Odoo lists for the search by name of a contact: nothing to refuse.
+        for model, domain in by_name:
+            self._ok("count_records", model=model, domain=domain)
+
+        def by_city(records, operator, value):
+            return [("city", operator, value)]
+
+        # The model searches in code of its own, as product.product does: what it reads cannot be told.
+        with patch.object(type(self.env["res.partner"]), "_search_display_name", by_city):
+            for model, domain in by_name:
+                error = self._fails("count_records", "fields of its own choice", model=model, domain=domain,
+                                    outcome="denied")
+                self.assertRegex(error, r"for example (partner_id\.|parent_id\.)?(complete_name|name)")
+                self.assertEqual(
+                    self._last_event().error_message,
+                    "Search by name on a model with hidden fields and a name search of its own",
+                )
+            # By ID or on a single field it still works ...
+            self._ok("count_records", model="res.partner", domain=[["parent_id", "=", self.company_partner.id]])
+            self._ok("count_records", model="res.partner.bank", domain=[["partner_id.name", "ilike", "MCP"]])
+            # ... and without hidden fields the search by name is Odoo's business.
+            partners.hidden_fields = False
+            for model, domain in by_name:
+                self._ok("count_records", model=model, domain=domain)
+
     def test_tokens_inside_text_stay_in_odoo(self):
         """A link in a text must not give away what the field of that name would not."""
         self._expose("res.partner")
