@@ -31,9 +31,10 @@ ignore = [
 # Test fixtures use hardcoded secrets and asserts by design
 "tests/*" = ["S101", "S105", "S106"]
 "odoo_mcp_provider/tests/*" = ["S101", "S105", "S106"]
+"odoo_mcp_oidc/tests/*" = ["S101", "S105", "S106"]
 
 [tool.bandit]
-exclude_dirs = ["tests", "odoo_mcp_provider/tests", ".git", ".venv"]
+exclude_dirs = ["tests", "odoo_mcp_provider/tests", "odoo_mcp_oidc/tests", ".git", ".venv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

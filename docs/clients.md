@@ -57,6 +57,8 @@ under **Request headers**, the header `authorization` with the value
 - On Team and Enterprise plans an owner adds the connector, and everybody in the
   organization then uses that one key, and so that one Odoo user. Use a dedicated
   user with read-only rights.
+- For every member to work with their own Odoo account, install `odoo_mcp_oidc`
+  and add the connector with *OAuth* instead (`docs/oauth.md`).
 
 ## Claude Desktop through `mcp-remote`
 
@@ -132,8 +134,9 @@ in the current folder. Add `--scope user` to keep it in `~/.gemini/settings.json
 
 ## ChatGPT
 
-Cannot be used. ChatGPT offers OAuth or no authentication for MCP servers and
-cannot send an API key; this module has no OAuth.
+Not with an API key: ChatGPT offers OAuth or no authentication for MCP servers.
+With the module `odoo_mcp_oidc` (`docs/oauth.md`) the server offers OAuth; this was
+not tried with ChatGPT.
 
 ## Testing with curl
 

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- The description is shown on the consent page. -->
+    <record id="auth_oidc_scope_mcp" model="auth_oidc.scope">
+        <field name="name">mcp</field>
+        <field name="description">Work with Odoo records through the MCP server, with your access rights.</field>
+    </record>
+</odoo>

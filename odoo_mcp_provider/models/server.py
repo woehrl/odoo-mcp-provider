@@ -169,6 +169,21 @@ class OdooMcpServer(models.AbstractModel):
         return Users.browse(uid), bool(Keys._check_credentials(scope="rpc", key=token))
 
     @api.model
+    def _user_of_token(self, token):
+        """(user, general) for the bearer token of a request: here an API key.
+
+        The one place where a module that adds another kind of credential joins
+        in (``odoo_mcp_oidc``: OAuth access tokens). Whatever it accepts must be
+        made for this endpoint and nothing else, as an MCP key is.
+        """
+        return self._user_of_key(token)
+
+    @api.model
+    def _challenge(self):
+        """The ``WWW-Authenticate`` header of an answer that asks for a credential."""
+        return "Bearer"
+
+    @api.model
     def _may_connect(self, user):
         return bool(user.active and user._is_internal() and user.has_group(GROUP_USER))
 

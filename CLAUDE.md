@@ -41,6 +41,13 @@ limited further by what an administrator exposes. Start with `README.md`, `docs/
   pt_BR, tr, zh_CN), 122 terms each, loaded on 18.0 and 19.0 with nothing left
   untranslated (see *Conventions*). Not looked at in a browser, not reviewed by
   native speakers.
+- **OAuth sign-in** (2026-12-30): the second module of this repository,
+  `odoo_mcp_oidc`, accepts access tokens of `odoo_oidc_provider` (other
+  repository) that were issued for this server. `odoo_mcp_provider` itself only
+  got the two methods it extends, `_user_of_token()` and `_challenge()` in
+  `models/server.py`. Its tests need both repositories on the addons path and
+  `PyJWT`; GitHub Actions does not run them. Not tried with a real client. See
+  `docs/oauth.md`.
 - **Not verified**: a TLS proxy with `proxy_mode`, a client connecting from the
   cloud, multi-database hosts, real parallel load.
 - There is no `20.0` branch on purpose: Odoo 20 Enterprise ships its own MCP
@@ -60,8 +67,12 @@ limited further by what an administrator exposes. Start with `README.md`, `docs/
   data.
 - **Never log, display or persist API keys, field values, domains or tool
   results.**
+- **A token of another application never opens the endpoint.** `odoo_mcp_oidc`
+  accepts an OAuth access token only with the scope `mcp` and from a client whose
+  audience is this server (`_oauth_clients()`); keep both conditions.
 - **The session cookie is never a credential.** The route stays `auth="none"`,
-  `save_session=False`; only the Bearer API key identifies a user.
+  `save_session=False`; only the bearer credential identifies a user (an API key, or
+  with `odoo_mcp_oidc` an OAuth access token).
 - **MCP keys only by default.** Keys are checked with the scope `odoo_mcp`; a
   general key (no scope, also valid for Odoo's external API) is refused unless
   *Accept General API Keys* is on. A general key lets an agent that can read its
@@ -140,6 +151,7 @@ The repository root is an **addons directory**: the module lives in
 | `odoo_mcp_provider/models/settings.py` | `res.config.settings` fields |
 | `odoo_mcp_provider/models/api_keys.py` | *For the MCP server only* in the dialog for a new API key (scope `odoo_mcp`) |
 | `odoo_mcp_provider/models/res_partner.py` | Refuses a new e-mail address for a contact of a user account while a tool call runs |
+| `odoo_mcp_oidc/` | Optional module: OAuth access tokens as a credential (`models/server.py`), protected resource metadata (`controllers/main.py`), the scope `mcp`, tests |
 | `odoo_mcp_provider/controllers/main.py` | The `/mcp` endpoint — transport only |
 | `odoo_mcp_provider/views/`, `security/` | Menus and views; the group *MCP Access*, access rights |
 | `odoo_mcp_provider/i18n/*.po` | Translations, written by hand |

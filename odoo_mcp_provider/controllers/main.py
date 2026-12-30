@@ -61,16 +61,16 @@ class McpController(http.Controller):
             return self._respond(204, _PREFLIGHT_HEADERS, b"", origin)
         if http_request.method != "POST":
             return self._refuse(server, 405, "Only POST is supported", [("Allow", "POST")], origin)
-        user, general_key = provider._user_of_key(_bearer_token())
+        user, general_key = provider._user_of_token(_bearer_token())
         if not user:
             return self._refuse(
-                server, 401, "A valid Odoo API key is required", [("WWW-Authenticate", "Bearer")], origin
+                server, 401, "A valid Odoo API key is required", [("WWW-Authenticate", provider._challenge())], origin
             )
         if general_key and not config.accept_general_keys:
             return self._refuse(
                 server, 401, "This is a general API key, which also opens Odoo's external API. Create one for the MCP "
                 'server: in the Odoo preferences, under (Account) Security, add an API key and tick "For the MCP server '
-                'only"', [("WWW-Authenticate", "Bearer")], origin
+                'only"', [("WWW-Authenticate", provider._challenge())], origin
             )
         if not provider._may_connect(user):
             return self._refuse(

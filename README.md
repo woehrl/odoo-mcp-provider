@@ -101,6 +101,14 @@ this module restricts, so the endpoint refuses general keys unless **Accept
 General API Keys** is switched on. Use a dedicated Odoo user with narrow rights
 for an assistant (see `docs/security.md`).
 
+## Sign-in with OAuth (optional)
+
+The module `odoo_mcp_oidc` in this repository lets AI clients sign in with the Odoo
+account of each user instead of an API key (OAuth 2.1, with the module
+`odoo_oidc_provider` as authorization server). It is what a connector shared by an
+organization needs if every member is to work with their own rights. See
+`docs/oauth.md`.
+
 ## Endpoint
 
 | Path | Method | Purpose |
@@ -149,8 +157,9 @@ Arguments, results and errors: `docs/tools.md`.
 
 ## What is not implemented
 
-- **OAuth.** The only credential is an API key. Clients that accept OAuth only,
-  such as ChatGPT, cannot connect.
+- **OAuth** in `odoo_mcp_provider` itself: its only credential is an API key. The
+  optional module `odoo_mcp_oidc` adds a sign-in with OAuth (`docs/oauth.md`); it has
+  no dynamic client registration.
 - MCP resources, prompts, sampling, elicitation, completions, tasks,
   server-initiated messages, SSE streams and session IDs. The protocol revision
   2024-11-05 and its SSE transport are not supported.
