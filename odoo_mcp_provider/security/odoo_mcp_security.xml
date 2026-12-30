@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Nobody is a member after installation. -->
+    <record id="group_mcp_user" model="res.groups">
+        <field name="name">MCP Access</field>
+        <field name="comment">Members may connect AI clients to this database with an API key of their own. What the clients can reach is limited by the exposed models and by the access rights of the member.</field>
+    </record>
+</odoo>

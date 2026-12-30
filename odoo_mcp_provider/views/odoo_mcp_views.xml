@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================= Exposed models ================= -->
+    <record id="view_odoo_mcp_model_list" model="ir.ui.view">
+        <field name="name">odoo_mcp.model.list</field>
+        <field name="model">odoo_mcp.model</field>
+        <field name="arch" type="xml">
+            <list string="Exposed Models">
+                <field name="model_id"/>
+                <field name="model"/>
+                <field name="perm_read"/>
+                <field name="perm_create"/>
+                <field name="perm_write"/>
+                <field name="perm_unlink"/>
+                <field name="allowed_methods" optional="show"/>
+                <field name="hidden_fields" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_odoo_mcp_model_form" model="ir.ui.view">
+        <field name="name">odoo_mcp.model.form</field>
+        <field name="model">odoo_mcp.model</field>
+        <field name="arch" type="xml">
+            <form string="Exposed Model">
+                <sheet>
+                    <field name="write_protected" invisible="1"/>
+                    <div class="alert alert-info" role="alert" invisible="not write_protected">
+                        Records of this model define code, access rights or accounts. AI clients can read them at most,
+                        whatever the user's own rights are.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="model_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="model"/>
+                        </group>
+                        <group string="AI Clients May">
+                            <field name="perm_read"/>
+                            <field name="perm_create" invisible="write_protected"/>
+                            <field name="perm_write" invisible="write_protected"/>
+                            <field name="perm_unlink" invisible="write_protected"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not perm_unlink">
+                        Deleted records cannot be restored. To let AI clients archive records, Update is enough.
+                    </div>
+                    <group string="Allowed Methods" invisible="write_protected">
+                        <field name="allowed_methods" nolabel="1" colspan="2" placeholder="action_confirm"/>
+                        <div class="text-muted" colspan="2">
+                            Business methods AI clients may call on records of this model, one name per line. A method
+                            does everything the matching button in Odoo does: it may post entries, send e-mails or
+                            change other models, whether or not those are exposed.
+                        </div>
+                    </group>
+                    <group string="Hidden Fields">
+                        <field name="hidden_fields" nolabel="1" colspan="2" placeholder="standard_price"/>
+                        <div class="text-muted" colspan="2">
+                            Fields of this model AI clients never get, one technical name per line. Fields whose name
+                            suggests a password, key or token are hidden without an entry here.
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_odoo_mcp_model_search" model="ir.ui.view">
+        <field name="name">odoo_mcp.model.search</field>
+        <field name="model">odoo_mcp.model</field>
+        <field name="arch" type="xml">
+            <search string="Exposed Models">
+                <field name="model_id"/>
+                <field name="model"/>
+                <filter name="writable" string="Can Be Changed"
+                        domain="['|', '|', ('perm_create', '=', True), ('perm_write', '=', True), ('perm_unlink', '=', True)]"/>
+                <filter name="with_methods" string="With Methods" domain="[('allowed_methods', '!=', False)]"/>
+                <filter name="with_hidden_fields" string="With Hidden Fields" domain="[('hidden_fields', '!=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_odoo_mcp_model" model="ir.actions.act_window">
+        <field name="name">Exposed Models</field>
+        <field name="res_model">odoo_mcp.model</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Expose a model to AI clients</p>
+            <p>AI clients can do with a model what its entry here allows, and only as far as the access rights of the
+            user go. A model without an entry is out of reach, or can only be read if Read Unlisted Models is on in the
+            settings.</p>
+        </field>
+    </record>
+
+    <!-- ================= Audit events ================= -->
+    <record id="view_odoo_mcp_event_list" model="ir.ui.view">
+        <field name="name">odoo_mcp.event.list</field>
+        <field name="model">odoo_mcp.event</field>
+        <field name="arch" type="xml">
+            <list string="Events" create="0" edit="0" delete="0"
+                  decoration-danger="outcome == 'error'" decoration-warning="outcome == 'denied'">
+                <field name="create_date" string="Time"/>
+                <field name="user_id"/>
+                <field name="tool"/>
+                <field name="model"/>
+                <field name="outcome"/>
+                <field name="summary"/>
+                <field name="error_message" optional="show"/>
+                <field name="duration_ms" optional="show"/>
+                <field name="ip_address" optional="hide"/>
+                <field name="user_agent" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_odoo_mcp_event_form" model="ir.ui.view">
+        <field name="name">odoo_mcp.event.form</field>
+        <field name="model">odoo_mcp.event</field>
+        <field name="arch" type="xml">
+            <form string="Event" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date" string="Time"/>
+                            <field name="user_id"/>
+                            <field name="tool"/>
+                            <field name="model"/>
+                            <field name="outcome"/>
+                        </group>
+                        <group>
+                            <field name="duration_ms"/>
+                            <field name="ip_address"/>
+                            <field name="user_agent"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="summary"/>
+                        <field name="error_message" invisible="not error_message"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_odoo_mcp_event_search" model="ir.ui.view">
+        <field name="name">odoo_mcp.event.search</field>
+        <field name="model">odoo_mcp.event</field>
+        <field name="arch" type="xml">
+            <search string="Events">
+                <field name="user_id"/>
+                <field name="tool"/>
+                <field name="model"/>
+                <field name="summary"/>
+                <field name="ip_address"/>
+                <filter name="denied" string="Denied" domain="[('outcome', '=', 'denied')]"/>
+                <filter name="errors" string="Failed" domain="[('outcome', '=', 'error')]"/>
+                <filter name="changes" string="Changes"
+                        domain="[('tool', 'in', ('create_records', 'update_records', 'delete_records', 'call_method'))]"/>
+                <group>
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_tool" string="Tool" context="{'group_by': 'tool'}"/>
+                    <filter name="group_model" string="Model" context="{'group_by': 'model'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_odoo_mcp_event" model="ir.actions.act_window">
+        <field name="name">Events</field>
+        <field name="res_model">odoo_mcp.event</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No tool calls yet</p>
+            <p>Every tool call of an AI client is recorded here, without the data it read or wrote.</p>
+        </field>
+    </record>
+
+    <!-- ================= Users with access ================= -->
+    <record id="action_odoo_mcp_users" model="ir.actions.act_window">
+        <field name="name">Users with Access</field>
+        <field name="res_model">res.groups</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="base.view_groups_form"/>
+        <field name="res_id" ref="group_mcp_user"/>
+    </record>
+
+    <!-- ================= API keys ================= -->
+    <record id="view_api_key_description_form" model="ir.ui.view">
+        <field name="name">res.users.apikeys.description.form.inherit.odoo_mcp</field>
+        <field name="model">res.users.apikeys.description</field>
+        <field name="inherit_id" ref="base.form_res_users_key_description"/>
+        <field name="arch" type="xml">
+            <xpath expr="//footer" position="before">
+                <h3 class="fw-bold">
+                    Scope
+                </h3>
+                <div>
+                    <field name="odoo_mcp_only" nolabel="1"/>
+                    <label for="odoo_mcp_only"/>
+                </div>
+                <p>
+                    Tick this for an AI client. Without it, the key also opens Odoo's external API with all rights of
+                    your account.
+                </p>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ================= Settings ================= -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.odoo_mcp</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="96"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="MCP Server" string="MCP Server" name="odoo_mcp_provider"
+                     logo="/base/static/description/settings.png">
+                    <block title="MCP Server" name="odoo_mcp_settings">
+                        <setting id="odoo_mcp_getting_started" string="Getting Started">
+                            <ol class="text-muted ps-3 mb-0">
+                                <li>
+                                    Choose who may connect:
+                                    <button name="%(odoo_mcp_provider.action_odoo_mcp_users)d" type="action"
+                                            string="Users with Access" class="btn-link p-0 align-baseline"/>
+                                </li>
+                                <li>
+                                    Choose what AI clients may read and change:
+                                    <button name="%(odoo_mcp_provider.action_odoo_mcp_model)d" type="action"
+                                            string="Exposed Models" class="btn-link p-0 align-baseline"/>
+                                </li>
+                                <li>
+                                    Each user adds an API key in their own preferences, under Account Security (Odoo 19:
+                                    Security), and ticks "For the MCP server only".
+                                </li>
+                                <li>
+                                    Enter the endpoint URL and the key in the AI client. The server must be reached over
+                                    https; behind a TLS proxy, Odoo needs proxy_mode = True.
+                                </li>
+                            </ol>
+                        </setting>
+                        <setting id="odoo_mcp_endpoint_url" string="Endpoint URL"
+                                 help="Enter this address in the AI client, with an MCP key of the user as bearer token.">
+                            <field name="odoo_mcp_endpoint_url" widget="CopyClipboardChar"/>
+                        </setting>
+                        <setting id="odoo_mcp_allow_unlisted_read" string="Read Unlisted Models"
+                                 help="Let AI clients read models that are not listed under Exposed Models, within the access rights of the user.">
+                            <field name="odoo_mcp_allow_unlisted_read"/>
+                        </setting>
+                        <setting id="odoo_mcp_max_records" string="Maximum Records per Call"
+                                 help="Most records a single call can read (default 200).">
+                            <field name="odoo_mcp_max_records"/>
+                        </setting>
+                        <setting id="odoo_mcp_rate_limit" string="Rate Limit per Minute"
+                                 help="Most tool calls of one user in 60 seconds (default 120). 0 switches the limit off.">
+                            <field name="odoo_mcp_rate_limit"/>
+                        </setting>
+                        <setting id="odoo_mcp_event_retention" string="Keep Events"
+                                 help="Days after which audit events are deleted. 0 keeps them for good.">
+                            <field name="odoo_mcp_event_retention_days"/>
+                        </setting>
+                        <setting id="odoo_mcp_allowed_origins" string="Allowed Origins"
+                                 help="Web applications that may call the endpoint from a browser, one per line or separated by commas.">
+                            <field name="odoo_mcp_allowed_origins" placeholder="https://ai.example.com"/>
+                        </setting>
+                        <setting id="odoo_mcp_accept_general_keys" string="Accept General API Keys"
+                                 help="Also accept keys that open Odoo's external API, where nothing set here applies and no events are recorded.">
+                            <field name="odoo_mcp_accept_general_keys"/>
+                        </setting>
+                        <setting id="odoo_mcp_allow_http" string="Allow Plain HTTP"
+                                 help="For local development only. Never enable this in production.">
+                            <field name="odoo_mcp_allow_http"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_odoo_mcp_settings" model="ir.actions.act_window">
+        <field name="name">MCP Server Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'odoo_mcp_provider'}</field>
+    </record>
+
+    <!-- ================= Menus ================= -->
+    <menuitem id="menu_odoo_mcp_root" name="MCP Server" parent="base.menu_administration" sequence="52"
+              groups="base.group_system"/>
+    <menuitem id="menu_odoo_mcp_model" name="Exposed Models" parent="menu_odoo_mcp_root"
+              action="action_odoo_mcp_model" sequence="10"/>
+    <menuitem id="menu_odoo_mcp_users" name="Users with Access" parent="menu_odoo_mcp_root"
+              action="action_odoo_mcp_users" sequence="20"/>
+    <menuitem id="menu_odoo_mcp_event" name="Events" parent="menu_odoo_mcp_root"
+              action="action_odoo_mcp_event" sequence="30"/>
+    <menuitem id="menu_odoo_mcp_settings" name="Settings" parent="menu_odoo_mcp_root"
+              action="action_odoo_mcp_settings" sequence="90"/>
+</odoo>

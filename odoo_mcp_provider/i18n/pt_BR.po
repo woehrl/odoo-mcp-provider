@@ -1,0 +1,905 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* odoo_mcp_provider
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 18:00+0000\n"
+"PO-Revision-Date: 2026-12-30 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/model_access.py:0
+msgid ""
+"%(model)s has no field %(field)s. Enter the technical names of the fields to"
+" hide, one per line."
+msgstr ""
+"%(model)s não tem nenhum campo %(field)s. Insira os nomes técnicos dos"
+" campos a ocultar, um por linha."
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/model_access.py:0
+msgid ""
+"%s defines code, access rights or accounts. It can be exposed for reading"
+" only."
+msgstr ""
+"%s define código, direitos de acesso ou contas. Só pode ser exposto para"
+" leitura."
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/model_access.py:0
+msgid "%s has no records that could be exposed."
+msgstr "%s não tem registros que possam ser expostos."
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/model_access.py:0
+msgid ""
+"%s holds credentials or configures authentication and is never available to"
+" AI clients."
+msgstr ""
+"%s contém credenciais ou configura a autenticação e nunca fica disponível"
+" para clientes de IA."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_form
+msgid "AI Clients May"
+msgstr "Clientes de IA podem"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.actions.act_window,help:odoo_mcp_provider.action_odoo_mcp_model
+msgid ""
+"AI clients can do with a model what its entry here allows, and only as far"
+" as the access rights of the\n"
+"            user go. A model without an entry is out of reach, or can only"
+" be read if Read Unlisted Models is on in the\n"
+"            settings."
+msgstr ""
+"Os clientes de IA podem fazer com um modelo o que a entrada dele aqui"
+" permite, e somente até onde vão os direitos de acesso do usuário. Um modelo"
+" sem entrada fica fora de alcance, ou só pode ser lido se “Ler modelos não"
+" listados” estiver ativado nas definições."
+
+#. module: odoo_mcp_provider
+#: model:ir.model,name:odoo_mcp_provider.model_res_users_apikeys_description
+msgid "API Key Description"
+msgstr "Descrição da chave da API"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_res_config_settings__odoo_mcp_accept_general_keys
+msgid ""
+"Accept API keys that were not created for the MCP server only. Such a key"
+" also opens Odoo's external API with all rights of the user, where neither"
+" the exposed models nor the audit log apply: an AI client that can read its"
+" own configuration can go around the MCP server."
+msgstr ""
+"Aceitar chaves de API que não foram criadas somente para o servidor MCP. Uma"
+" chave desse tipo também abre a API externa do Odoo com todos os direitos do"
+" usuário, onde não se aplicam nem os modelos expostos nem o log de"
+" auditoria: um cliente de IA que consiga ler a própria configuração pode"
+" contornar o servidor MCP."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_config_settings__odoo_mcp_accept_general_keys
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Accept General API Keys"
+msgstr "Aceitar chaves de API gerais"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Allow Plain HTTP"
+msgstr "Permitir HTTP sem criptografia"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_config_settings__odoo_mcp_allow_http
+msgid "Allow Plain HTTP for MCP"
+msgstr "Permitir HTTP sem criptografia para MCP"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__allowed_methods
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_form
+msgid "Allowed Methods"
+msgstr "Métodos permitidos"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_config_settings__odoo_mcp_allowed_origins
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Allowed Origins"
+msgstr "Origens permitidas"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid ""
+"Also accept keys that open Odoo's external API, where nothing set here"
+" applies and no events are recorded."
+msgstr ""
+"Aceitar também chaves que abrem a API externa do Odoo, onde nada do que é"
+" definido aqui se aplica e nenhum evento é registrado."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_res_config_settings__odoo_mcp_event_retention_days
+msgid ""
+"Audit events older than this are deleted by the daily cleanup. 0 keeps them"
+" for good."
+msgstr ""
+"Os eventos de auditoria com mais dias do que o indicado aqui são excluídos"
+" pela limpeza diária. Com 0, são mantidos para sempre."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_form
+msgid ""
+"Business methods AI clients may call on records of this model, one name per"
+" line. A method\n"
+"                            does everything the matching button in Odoo"
+" does: it may post entries, send e-mails or\n"
+"                            change other models, whether or not those are"
+" exposed."
+msgstr ""
+"Métodos de negócio que os clientes de IA podem chamar em registros deste"
+" modelo, um nome por linha. Um método faz tudo o que o botão correspondente"
+" no Odoo faz: pode confirmar lançamentos contábeis, enviar e-mails ou"
+" alterar outros modelos, estejam eles expostos ou não."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_odoo_mcp_model__allowed_methods
+msgid ""
+"Business methods AI clients may call on the records, one name per line, e.g."
+" action_confirm. They run whatever the matching button in Odoo runs,"
+" including steps that cannot be undone. The generic methods for reading and"
+" writing records cannot be listed. A method that commits the database"
+" transaction itself cannot be undone when something fails, and its call is"
+" always reported as an error."
+msgstr ""
+"Métodos de negócio que os clientes de IA podem chamar nos registros, um nome"
+" por linha, por exemplo, action_confirm. Eles executam tudo o que o botão"
+" correspondente no Odoo executa, inclusive etapas que não podem ser"
+" desfeitas. Os métodos genéricos para ler e gravar registros não podem ser"
+" listados. Um método que confirma por conta própria a transação do banco de"
+" dados (commit) não pode ser desfeito quando algo falha, e sua chamada é"
+" sempre informada como erro."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_search
+msgid "Can Be Changed"
+msgstr "Podem ser alterados"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_odoo_mcp_model__perm_write
+msgid "Change the values of existing records."
+msgstr "Alterar os valores de registros existentes."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_event_search
+msgid "Changes"
+msgstr "Alterações"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Choose what AI clients may read and change:"
+msgstr "Escolha o que os clientes de IA podem ler e alterar:"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Choose who may connect:"
+msgstr "Escolha quem pode se conectar:"
+
+#. module: odoo_mcp_provider
+#: model:ir.model,name:odoo_mcp_provider.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configurações"
+
+#. module: odoo_mcp_provider
+#: model:ir.model,name:odoo_mcp_provider.model_res_partner
+msgid "Contact"
+msgstr "Contato"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__perm_create
+msgid "Create"
+msgstr "Criar"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_odoo_mcp_model__perm_create
+msgid "Create records."
+msgstr "Criar registros."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__create_uid
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__create_date
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Days after which audit events are deleted. 0 keeps them for good."
+msgstr ""
+"Dias após os quais os eventos de auditoria são excluídos. Com 0, são"
+" mantidos para sempre."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__perm_unlink
+msgid "Delete"
+msgstr "Excluir"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_odoo_mcp_model__perm_unlink
+msgid ""
+"Delete records for good. Archiving a record only needs the permission to"
+" update it."
+msgstr ""
+"Excluir registros definitivamente. Para arquivar um registro, basta a"
+" permissão para atualizá-lo."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_form
+msgid ""
+"Deleted records cannot be restored. To let AI clients archive records,"
+" Update is enough."
+msgstr ""
+"Registros excluídos não podem ser restaurados. Para permitir que clientes de"
+" IA arquivem registros, basta “Atualizar”."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields.selection,name:odoo_mcp_provider.selection__odoo_mcp_event__outcome__denied
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_event_search
+msgid "Denied"
+msgstr "Negado"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__display_name
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__display_name
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_provider__display_name
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_partner__display_name
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_users_apikeys__display_name
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_users_apikeys_description__display_name
+msgid "Display Name"
+msgstr "Nome exibido"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__duration_ms
+msgid "Duration (ms)"
+msgstr "Duração (ms)"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid ""
+"Each user adds an API key in their own preferences, under Account Security"
+" (Odoo 19:\n"
+"                                    Security), and ticks \"For the MCP server"
+" only\"."
+msgstr ""
+"Cada usuário adiciona uma chave de API em suas próprias preferências, em"
+" “Segurança da conta” (Odoo 19: “Segurança”), e marca “Somente para o"
+" servidor MCP”."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_config_settings__odoo_mcp_endpoint_url
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Endpoint URL"
+msgstr "URL do endpoint"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid ""
+"Enter the endpoint URL and the key in the AI client. The server must be"
+" reached over\n"
+"                                    https; behind a TLS proxy, Odoo needs"
+" proxy_mode = True."
+msgstr ""
+"Insira a URL do endpoint e a chave no cliente de IA. O servidor deve ser"
+" acessível por https; atrás de um proxy TLS, o Odoo precisa de proxy_mode ="
+" True."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid ""
+"Enter this address in the AI client, with an MCP key of the user as bearer"
+" token."
+msgstr ""
+"Insira este endereço no cliente de IA, com uma chave MCP do usuário como"
+" token bearer."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__error_message
+msgid "Error Message"
+msgstr "Mensagem de erro"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_event_form
+msgid "Event"
+msgstr "Evento"
+
+#. module: odoo_mcp_provider
+#: model:ir.actions.act_window,name:odoo_mcp_provider.action_odoo_mcp_event
+#: model:ir.ui.menu,name:odoo_mcp_provider.menu_odoo_mcp_event
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_event_list
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_event_search
+msgid "Events"
+msgstr "Eventos"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.actions.act_window,help:odoo_mcp_provider.action_odoo_mcp_event
+msgid ""
+"Every tool call of an AI client is recorded here, without the data it read"
+" or wrote."
+msgstr ""
+"Cada chamada de ferramenta de um cliente de IA é registrada aqui, sem os"
+" dados que ela leu ou gravou."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.actions.act_window,help:odoo_mcp_provider.action_odoo_mcp_model
+msgid "Expose a model to AI clients"
+msgstr "Exponha um modelo a clientes de IA"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_form
+msgid "Exposed Model"
+msgstr "Modelo exposto"
+
+#. module: odoo_mcp_provider
+#: model:ir.actions.act_window,name:odoo_mcp_provider.action_odoo_mcp_model
+#: model:ir.ui.menu,name:odoo_mcp_provider.menu_odoo_mcp_model
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_list
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_search
+msgid "Exposed Models"
+msgstr "Modelos expostos"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields.selection,name:odoo_mcp_provider.selection__odoo_mcp_event__outcome__error
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_event_search
+msgid "Failed"
+msgstr "Falhou"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_odoo_mcp_model__hidden_fields
+msgid ""
+"Fields of this model AI clients never get, one technical name per line, e.g."
+" standard_price. A hidden field is left out of the description of the model"
+" and refused in field lists, filters, sorting, grouping and written values,"
+" also where another model shows it as a related field. What Odoo derives"
+" from it stays visible: the display name, computed fields, and whatever an"
+" allowed method returns."
+msgstr ""
+"Campos deste modelo que os clientes de IA nunca recebem, um nome técnico por"
+" linha, por exemplo, standard_price. Um campo oculto é omitido da descrição"
+" do modelo e recusado em listas de campos, filtros, ordenação, agrupamento e"
+" valores gravados, também quando outro modelo o exibe como campo"
+" relacionado. O que o Odoo deriva dele continua visível: o nome exibido, os"
+" campos calculados e tudo o que um método permitido retornar."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_form
+msgid ""
+"Fields of this model AI clients never get, one technical name per line."
+" Fields whose name\n"
+"                            suggests a password, key or token are hidden"
+" without an entry here."
+msgstr ""
+"Campos deste modelo que os clientes de IA nunca recebem, um nome técnico por"
+" linha. Campos cujo nome sugere uma senha, chave ou token ficam ocultos sem"
+" precisar de uma entrada aqui."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "For local development only. Never enable this in production."
+msgstr "Somente para desenvolvimento local. Nunca ative isto em produção."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_users_apikeys_description__odoo_mcp_only
+msgid "For the MCP server only"
+msgstr "Somente para o servidor MCP"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Getting Started"
+msgstr "Primeiros passos"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__hidden_fields
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_form
+msgid "Hidden Fields"
+msgstr "Campos ocultos"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__id
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__id
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_provider__id
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_config_settings__id
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_partner__id
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_users_apikeys__id
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_users_apikeys_description__id
+msgid "ID"
+msgstr "ID"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__ip_address
+msgid "IP Address"
+msgstr "Endereço IP"
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/settings.py:0
+msgid ""
+"Invalid allowed origin %s: enter scheme and host only, e.g."
+" https://ai.example.com."
+msgstr ""
+"Origem permitida inválida %s: insira somente o esquema e o host, por"
+" exemplo, https://ai.example.com."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Keep Events"
+msgstr "Manter eventos"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_config_settings__odoo_mcp_event_retention_days
+msgid "Keep MCP Events (days)"
+msgstr "Manter eventos MCP (dias)"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__write_uid
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__write_date
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_res_config_settings__odoo_mcp_allow_unlisted_read
+msgid ""
+"Let AI clients read every model that is not listed under Exposed Models,"
+" within the access rights of the user. A listed model keeps its own"
+" permissions, so a record without Read hides a model. Models that hold"
+" credentials, and wizards, stay unavailable."
+msgstr ""
+"Permitir que os clientes de IA leiam todos os modelos que não estão listados"
+" em “Modelos expostos”, dentro dos direitos de acesso do usuário. Um modelo"
+" listado mantém suas próprias permissões; portanto, uma entrada sem “Ler”"
+" oculta um modelo. Os assistentes (wizards) e os modelos que contêm"
+" credenciais continuam indisponíveis."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid ""
+"Let AI clients read models that are not listed under Exposed Models, within"
+" the access rights of the user."
+msgstr ""
+"Permitir que os clientes de IA leiam modelos que não estão listados em"
+" “Modelos expostos”, dentro dos direitos de acesso do usuário."
+
+#. module: odoo_mcp_provider
+#: model:res.groups,name:odoo_mcp_provider.group_mcp_user
+msgid "MCP Access"
+msgstr "Acesso MCP"
+
+#. module: odoo_mcp_provider
+#: model:ir.model,name:odoo_mcp_provider.model_odoo_mcp_event
+msgid "MCP Audit Event"
+msgstr "Evento de auditoria MCP"
+
+#. module: odoo_mcp_provider
+#: model:ir.model,name:odoo_mcp_provider.model_odoo_mcp_model
+msgid "MCP Exposed Model"
+msgstr "Modelo exposto por MCP"
+
+#. module: odoo_mcp_provider
+#: model:ir.model,name:odoo_mcp_provider.model_odoo_mcp_provider
+#: model:ir.ui.menu,name:odoo_mcp_provider.menu_odoo_mcp_root
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "MCP Server"
+msgstr "Servidor MCP"
+
+#. module: odoo_mcp_provider
+#: model:ir.actions.act_window,name:odoo_mcp_provider.action_odoo_mcp_settings
+msgid "MCP Server Settings"
+msgstr "Definições do servidor MCP"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_config_settings__odoo_mcp_max_records
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Maximum Records per Call"
+msgstr "Máximo de registros por chamada"
+
+#. module: odoo_mcp_provider
+#: model:res.groups,comment:odoo_mcp_provider.group_mcp_user
+msgid ""
+"Members may connect AI clients to this database with an API key of their"
+" own. What the clients can reach is limited by the exposed models and by the"
+" access rights of the member."
+msgstr ""
+"Os membros podem conectar clientes de IA a este banco de dados com uma chave"
+" de API própria. O que os clientes podem alcançar é limitado pelos modelos"
+" expostos e pelos direitos de acesso do membro."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__model
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__model_id
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_event_search
+msgid "Model"
+msgstr "Modelo"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Most records a single call can read (default 200)."
+msgstr ""
+"Número máximo de registros que uma única chamada pode ler (padrão: 200)."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_res_config_settings__odoo_mcp_max_records
+msgid ""
+"Most records a single call can read. Clients fetch more in several calls."
+msgstr ""
+"Número máximo de registros que uma única chamada pode ler. Os clientes obtêm"
+" mais em várias chamadas."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid ""
+"Most tool calls of one user in 60 seconds (default 120). 0 switches the"
+" limit off."
+msgstr ""
+"Número máximo de chamadas de ferramentas de um usuário em 60 segundos"
+" (padrão: 120). 0 desativa o limite."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_res_config_settings__odoo_mcp_rate_limit
+msgid ""
+"Most tool calls one user can make in 60 seconds. 0 switches the limit off."
+msgstr ""
+"Número máximo de chamadas de ferramentas que um usuário pode fazer em 60"
+" segundos. 0 desativa o limite."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.actions.act_window,help:odoo_mcp_provider.action_odoo_mcp_event
+msgid "No tool calls yet"
+msgstr "Nenhuma chamada de ferramenta ainda"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_res_config_settings__odoo_mcp_allowed_origins
+msgid ""
+"Origins of web applications that may call the endpoint from a browser, one"
+" per line or separated by commas, e.g. https://ai.example.com. Desktop and"
+" server clients send no origin and need no entry."
+msgstr ""
+"Origens das aplicações web que podem chamar o endpoint a partir de um"
+" navegador, uma por linha ou separadas por vírgulas, por exemplo,"
+" https://ai.example.com. Clientes de desktop e de servidor não enviam origem"
+" e não precisam de entrada."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__outcome
+msgid "Outcome"
+msgstr "Resultado"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_config_settings__odoo_mcp_rate_limit
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Rate Limit per Minute"
+msgstr "Limite de chamadas por minuto"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__perm_read
+msgid "Read"
+msgstr "Ler"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_res_config_settings__odoo_mcp_allow_unlisted_read
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Read Unlisted Models"
+msgstr "Ler modelos não listados"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_odoo_mcp_event__summary
+msgid ""
+"Record IDs, names of written fields, method and counts. Values are never"
+" recorded."
+msgstr ""
+"IDs dos registros, nomes dos campos gravados, método e quantidades. Os"
+" valores nunca são registrados."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_form
+msgid ""
+"Records of this model define code, access rights or accounts. AI clients can"
+" read them at most,\n"
+"                        whatever the user's own rights are."
+msgstr ""
+"Os registros deste modelo definem código, direitos de acesso ou contas. Os"
+" clientes de IA podem, no máximo, lê-los, quaisquer que sejam os direitos do"
+" próprio usuário."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_odoo_mcp_model__write_protected
+msgid ""
+"Records of this model define code, access rights or accounts. They can be"
+" read at most."
+msgstr ""
+"Os registros deste modelo definem código, direitos de acesso ou contas. Eles"
+" podem, no máximo, ser lidos."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_odoo_mcp_model__perm_read
+msgid ""
+"Search, read, count and aggregate records. Fields whose name suggests a"
+" password, key or token are never available."
+msgstr ""
+"Pesquisar, ler, contar e agregar registros. Campos cujo nome sugere uma"
+" senha, chave ou token nunca ficam disponíveis."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_res_config_settings__odoo_mcp_allow_http
+msgid ""
+"Serve the MCP endpoint without https. API keys then cross the network"
+" unencrypted: for local development only."
+msgstr ""
+"Disponibilizar o endpoint MCP sem https. As chaves de API passam então pela"
+" rede sem criptografia: somente para desenvolvimento local."
+
+#. module: odoo_mcp_provider
+#: model:ir.ui.menu,name:odoo_mcp_provider.menu_odoo_mcp_settings
+msgid "Settings"
+msgstr "Definições"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields.selection,name:odoo_mcp_provider.selection__odoo_mcp_event__outcome__success
+msgid "Success"
+msgstr "Sucesso"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__summary
+msgid "Summary"
+msgstr "Resumo"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__model
+msgid "Technical Name"
+msgstr "Nome técnico"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_res_config_settings__odoo_mcp_endpoint_url
+msgid ""
+"The address to enter in the AI client. It is derived from the system"
+" parameter web.base.url."
+msgstr ""
+"O endereço a inserir no cliente de IA. Ele é derivado do parâmetro do"
+" sistema web.base.url."
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/res_partner.py:0
+msgid ""
+"The e-mail address of a contact that belongs to a user account cannot be"
+" changed by an AI client: links that reset the password are sent to it."
+msgstr ""
+"O endereço de e-mail de um contato que pertence a uma conta de usuário não"
+" pode ser alterado por um cliente de IA: os links para redefinir a senha são"
+" enviados para ele."
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/model_access.py:0
+msgid "The field %s cannot be hidden: every answer about a record carries it."
+msgstr ""
+"O campo %s não pode ser ocultado: toda resposta sobre um registro o contém."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_res_users_apikeys_description__odoo_mcp_only
+msgid ""
+"The key lets an AI client connect to the MCP server and is refused"
+" everywhere else. Without this, the key also opens Odoo's external API with"
+" all rights of your account, past everything the MCP server restricts."
+msgstr ""
+"A chave permite que um cliente de IA se conecte ao servidor MCP e é recusada"
+" em qualquer outro lugar. Sem esta opção, a chave também abre a API externa"
+" do Odoo com todos os direitos da sua conta, contornando tudo o que o"
+" servidor MCP restringe."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_odoo_mcp_model__model_id
+msgid ""
+"The kind of records AI clients can work with. A model that is not listed"
+" here is not available to them, or can only be read if Read Unlisted Models"
+" is on in the settings. Whatever is allowed here, the access rights and"
+" record rules of the user the API key belongs to apply as well."
+msgstr ""
+"O tipo de registros com que os clientes de IA podem trabalhar. Um modelo que"
+" não está listado aqui não fica disponível para eles, ou só pode ser lido se"
+" “Ler modelos não listados” estiver ativado nas definições. O que quer que"
+" seja permitido aqui, também se aplicam os direitos de acesso e as regras de"
+" registro do usuário a quem a chave de API pertence."
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/settings.py:0
+msgid "The maximum number of records per call must be between 1 and %s."
+msgstr "O número máximo de registros por chamada deve estar entre 1 e %s."
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/model_access.py:0
+msgid "The method %(method)s cannot be allowed for %(model)s: it %(problem)s."
+msgstr ""
+"O método %(method)s não pode ser permitido para %(model)s: %(problem)s."
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/model_access.py:0
+msgid "is not the name of a public method"
+msgstr "não é o nome de um método público"
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/model_access.py:0
+msgid ""
+"is a generic method every model has; use the tools for reading and writing"
+" records instead"
+msgstr ""
+"é um método genérico que todos os modelos têm; em vez dele, use as"
+" ferramentas para ler e gravar registros"
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/model_access.py:0
+msgid "does not exist"
+msgstr "não existe"
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/model_access.py:0
+msgid "is private and cannot be called remotely"
+msgstr "é privado e não pode ser chamado remotamente"
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/compat.py:0
+msgid "The method %s cannot be called remotely."
+msgstr "O método %s não pode ser chamado remotamente."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_odoo_mcp_model__model
+msgid "The name AI clients use for the model."
+msgstr "O nome que os clientes de IA usam para o modelo."
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/settings.py:0
+msgid "The number of days events are kept must be between 0 and %s."
+msgstr ""
+"O número de dias em que os eventos são mantidos deve estar entre 0 e %s."
+
+#. module: odoo_mcp_provider
+#. odoo-python
+#: code:addons/odoo_mcp_provider/models/settings.py:0
+msgid "The rate limit cannot be negative."
+msgstr "O limite de chamadas não pode ser negativo."
+
+#. module: odoo_mcp_provider
+#: model:ir.model.constraint,message:odoo_mcp_provider.constraint_odoo_mcp_model_model_id_uniq
+msgid "This model is already exposed."
+msgstr "Este modelo já está exposto."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_api_key_description_form
+msgid ""
+"Tick this for an AI client. Without it, the key also opens Odoo's external"
+" API with all rights of\n"
+"                    your account."
+msgstr ""
+"Marque esta opção para um cliente de IA. Sem ela, a chave também abre a API"
+" externa do Odoo com todos os direitos da sua conta."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_event_form
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_event_list
+msgid "Time"
+msgstr "Data e hora"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__tool
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_event_search
+msgid "Tool"
+msgstr "Ferramenta"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__perm_write
+msgid "Update"
+msgstr "Atualizar"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__user_id
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_event_search
+msgid "User"
+msgstr "Usuário"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_event__user_agent
+msgid "User Agent"
+msgstr "Agente de usuário"
+
+#. module: odoo_mcp_provider
+#: model:ir.model,name:odoo_mcp_provider.model_res_users_apikeys
+msgid "Users API Keys"
+msgstr "Chaves de API do usuário"
+
+#. module: odoo_mcp_provider
+#: model:ir.actions.act_window,name:odoo_mcp_provider.action_odoo_mcp_users
+#: model:ir.ui.menu,name:odoo_mcp_provider.menu_odoo_mcp_users
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "Users with Access"
+msgstr "Usuários com acesso"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid ""
+"Web applications that may call the endpoint from a browser, one per line or"
+" separated by commas."
+msgstr ""
+"Aplicações web que podem chamar o endpoint a partir de um navegador, uma por"
+" linha ou separadas por vírgulas."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_api_key_description_form
+msgid "Scope"
+msgstr "Escopo"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,help:odoo_mcp_provider.field_odoo_mcp_event__error_message
+msgid ""
+"Why the call failed. For an error raised by Odoo only its kind is kept,"
+" because its text may quote data."
+msgstr ""
+"Por que a chamada falhou. De um erro gerado pelo Odoo, somente o tipo é"
+" mantido, porque o texto pode citar dados."
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_search
+msgid "With Hidden Fields"
+msgstr "Com campos ocultos"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_search
+msgid "With Methods"
+msgstr "Com métodos"
+
+#. module: odoo_mcp_provider
+#: model:ir.model.fields,field_description:odoo_mcp_provider.field_odoo_mcp_model__write_protected
+msgid "Write Protected"
+msgstr "Protegido contra gravação"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_form
+msgid "action_confirm"
+msgstr "action_confirm"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.res_config_settings_view_form
+msgid "https://ai.example.com"
+msgstr "https://ai.example.com"
+
+#. module: odoo_mcp_provider
+#: model_terms:ir.ui.view,arch_db:odoo_mcp_provider.view_odoo_mcp_model_form
+msgid "standard_price"
+msgstr "standard_price"

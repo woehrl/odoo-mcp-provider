@@ -1,0 +1,146 @@
+<section class="container py-5">
+    <div class="text-center">
+        <h1 style="color:#875A7B; font-weight:700;">Let AI assistants work with your Odoo data</h1>
+        <p class="lead mt-3">
+            This module adds a Model Context Protocol (MCP) server to Odoo.
+            Claude and other MCP clients can search, read and, if you allow it, change records.
+        </p>
+        <p class="text-muted">Free and open source (LGPL-3). Odoo Community and Enterprise, on your own server or on Odoo.sh.</p>
+        <img class="img-fluid mt-3" src="flow.png" alt="The AI assistant calls Odoo with its own API key, Odoo checks the exposed models and the rights of the user, only then records are read or changed"/>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <h4 style="color:#875A7B;">Nothing is open at first</h4>
+            <p>After installation no model is available and nobody has access. You add models one by one, read-only unless you choose more.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <h4 style="color:#875A7B;">The rights of the user apply</h4>
+            <p>An assistant works as an Odoo user. Access rights and record rules of that user apply to every call.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <h4 style="color:#875A7B;">A key that opens nothing else</h4>
+            <p>The API key is valid for the MCP server only. Odoo's external API refuses it.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Choose what an assistant can work with</h2>
+    <p class="text-center">Per model: read, create, update, delete, and the business methods it may call.</p>
+    <img class="img-fluid border" src="screenshot_models.png" alt="List of exposed models with their permissions"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Hide single fields</h2>
+    <p class="text-center">Fields you list here do not exist for the assistant: it cannot read, write or search them. Fields for passwords and keys are never available.</p>
+    <img class="img-fluid border" src="screenshot_model.png" alt="Form of an exposed model with hidden fields and allowed methods"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Create a key for the assistant</h2>
+    <p class="text-center">Tick one box in Odoo's own dialog for API keys, and the key works for the MCP server only.</p>
+    <img class="img-fluid border" src="screenshot_key.png" alt="Dialog for a new API key"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Safe settings from the start</h2>
+    <p class="text-center">HTTPS is required and calls are limited per user and minute.</p>
+    <img class="img-fluid border" src="screenshot_settings.png" alt="Settings of the MCP server"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">See what the assistant did</h2>
+    <p class="text-center">The audit log records user, tool, model and result of every call, without the content of the records. Entries are deleted after 180 days, or after the period you set.</p>
+    <img class="img-fluid border" src="screenshot_events.png" alt="Audit log"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Features</h2>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <ul>
+                <li>List the available models and describe their fields</li>
+                <li>Search, read and count records</li>
+                <li>Sums, averages and other figures, grouped by field</li>
+                <li>Create, update and delete records, where you allow it</li>
+                <li>Call business methods such as confirming an order, where you list them</li>
+                <li>Several assistants, each with its own user and key</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <ul>
+                <li>MCP over Streamable HTTP, inside Odoo, without a separate service</li>
+                <li>Fixed list of technical models that are never available</li>
+                <li>Request limit per user</li>
+                <li>Check of the web address a browser request comes from</li>
+                <li>Audit log</li>
+                <li>User interface in English and ten more languages: Arabic, Chinese (simplified), Dutch, French, German, Italian, Polish, Portuguese (Brazil), Spanish, Turkish</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Setup in three steps</h2>
+    <div class="row mt-3">
+        <div class="col-md-4 mb-3">
+            <h4>1. Prepare</h4>
+            <p>Install this module. Give a user access and add the models the assistant may work with.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <h4>2. Create a key</h4>
+            <p>Sign in as that user and create an API key with <i>For the MCP server only</i> ticked.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <h4>3. Connect</h4>
+            <p>Enter address and key in your MCP client:<br/><code>https://your-odoo/mcp</code></p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">What you need, and what it does not do</h2>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <h4>Requirements</h4>
+            <ul>
+                <li>Odoo on your own server or on Odoo.sh. Odoo Online does not accept modules with Python code.</li>
+                <li>No additional Python packages</li>
+                <li>HTTPS. Behind a reverse proxy, set <code>proxy_mode = True</code></li>
+                <li>An MCP client that can send an API key in a header</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h4>Not included</h4>
+            <ul>
+                <li>OAuth. ChatGPT needs it and cannot connect.</li>
+                <li>An AI model or a chat window in Odoo. The assistant is a separate program with its own costs.</li>
+                <li>Content of files and attachments</li>
+                <li>Access for portal users</li>
+                <li>Different models for different users. Exposed models apply to everybody with access.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Questions</h2>
+    <h5 class="mt-4">Which assistants work with it?</h5>
+    <p>It was tested with Claude Code and the MCP Inspector. Other clients that can send an API key should work too. The documentation has examples for Claude Desktop, Cursor, VS Code and Gemini CLI, which have not been tried yet.</p>
+    <h5 class="mt-4">Where does my data go?</h5>
+    <p>Everything a tool returns goes to the assistant and so to the provider of its AI model. The module itself sends nothing anywhere else. Expose only what you may pass on.</p>
+    <h5 class="mt-4">Can an assistant damage my data?</h5>
+    <p>Only where you allow create, update, delete or a method. Start read-only, and give the assistant its own user with few rights.</p>
+    <h5 class="mt-4">Is it already used in production?</h5>
+    <p>Not yet. Try it on a staging database first.</p>
+    <h5 class="mt-4">Why is there no version for Odoo 20?</h5>
+    <p>Odoo 20 Enterprise has its own MCP server.</p>
+</section>
+
+<section class="container py-5 text-center">
+    <h2 style="color:#875A7B;">Contact</h2>
+    <p>Questions, a bug, or help with the setup: <a href="mailto:fw@woehrl.biz">fw@woehrl.biz</a></p>
+</section>

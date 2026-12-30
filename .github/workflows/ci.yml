@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: ["18.0", "19.0"]
+  pull_request:
+
+# The jobs only read the repository.
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Ruff (style + security lint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check .
+
+  security:
+    name: Bandit (SAST, medium+ severity)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "bandit[toml]"
+      - run: bandit -r . -c pyproject.toml -ll
+
+  dependencies:
+    name: pip-audit (known CVEs in dependencies)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit
+      - run: pip-audit -r requirements-dev.txt
+
+  core:
+    name: Protocol core (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+
+  odoo:
+    name: Odoo integration tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Odoo series of this branch (from the manifest version)
+        run: |
+          series=$(grep -oE '"version": "[0-9]+\.0' odoo_mcp_provider/__manifest__.py | grep -oE '[0-9]+\.0')
+          test -n "$series"
+          echo "ODOO_SERIES=$series" >> "$GITHUB_ENV"
+      - name: Start PostgreSQL
+        run: |
+          docker network create mcp-test
+          docker run -d --name mcp-test-db --network mcp-test \
+            -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres postgres:16
+          for i in $(seq 1 60); do
+            docker exec mcp-test-db pg_isready -U odoo && exit 0
+            sleep 1
+          done
+          exit 1
+      - name: Install the module and run its tests in the official Odoo image
+        run: |
+          set -o pipefail
+          docker run --rm --network mcp-test -e HOST=mcp-test-db -e USER=odoo -e PASSWORD=odoo \
+            -v "$PWD:/mnt/extra-addons:ro" "odoo:${ODOO_SERIES}" \
+            odoo -d mcp_test -i odoo_mcp_provider --test-enable --test-tags /odoo_mcp_provider \
+            --stop-after-init 2>&1 | tee odoo.log
+      - name: The tests ran and none failed
+        run: |
+          grep -E "odoo_mcp_provider: [1-9][0-9]* tests" odoo.log
+          grep -E " 0 failed, 0 error\(s\) of [1-9][0-9]* tests" odoo.log

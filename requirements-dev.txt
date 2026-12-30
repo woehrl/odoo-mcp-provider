@@ -1,0 +1,3 @@
+# For running the protocol-core tests (pytest) outside Odoo. Not read by
+# Odoo.sh. The protocol core itself uses the Python standard library only.
+pytest>=8

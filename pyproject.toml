@@ -1,0 +1,39 @@
+# Tooling configuration only — this repository holds an Odoo module, not a
+# pip-installable package. Runtime dependencies are declared in
+# odoo_mcp_provider/__manifest__.py. requirements.txt stays empty on purpose
+# (Odoo.sh installs it); requirements-dev.txt is for tests outside Odoo.
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "S",   # flake8-bandit (security)
+]
+ignore = [
+    "E501",  # long help strings and tool descriptions
+    "UP017", # datetime.UTC — the module also runs on Python 3.10
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Odoo module loading imports models/controllers for their registration side effect
+"__init__.py" = ["F401"]
+# Odoo manifests are a bare dict literal by convention
+"__manifest__.py" = ["B018"]
+# mcpcore can be imported only after its directory is on sys.path
+"tests/conftest.py" = ["E402"]
+# Test fixtures use hardcoded secrets and asserts by design
+"tests/*" = ["S101", "S105", "S106"]
+"odoo_mcp_provider/tests/*" = ["S101", "S105", "S106"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "odoo_mcp_provider/tests", ".git", ".venv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
