@@ -1,7 +1,7 @@
 {
     "name": "MCP Server",
     "summary": "Connect Claude and other AI assistants to Odoo through the Model Context Protocol (MCP), limited to what you allow",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.1.1",
     "author": "Florian Wöhrl",
     "website": "https://github.com/woehrl/odoo-mcp-provider",
     "support": "fw@woehrl.biz",

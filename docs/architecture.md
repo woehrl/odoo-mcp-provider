@@ -235,7 +235,11 @@ Three layers, all of which must allow an operation:
    `allowed_methods` (method names for `call_method`, one per line) and
    `hidden_fields` (field names, one per line, which `_check_field` refuses
    like sensitive ones, also behind a related field of another model, and
-   which `_check_name_search` keeps a search by name from reaching). A model
+   which `_check_name_search` keeps a search by name from reaching: by the
+   fields Odoo lists for it, and by refusing the search altogether where the
+   model has hidden fields and defines `_search_display_name` itself,
+   `_searches_names_itself`; contacts are known to search the listed fields
+   only). A model
    without a record is not available, unless *Read Unlisted Models* is on:
    then it is readable (never more), except transient models. A record always
    wins, so one without Read hides a model. A record cannot be saved for a

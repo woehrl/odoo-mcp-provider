@@ -33,6 +33,11 @@ KEY_SCOPE = "odoo_mcp"
 # API keys are 40 characters long; anything much longer is not hashed at all.
 MAX_TOKEN_LENGTH = 200
 
+# Python modules whose ``_search_display_name`` looks into the fields of
+# ``_rec_names_search`` and no others, read on Odoo 18.0 and 19.0. Contacts: the
+# search of BaseModel, extended to the contacts below a match.
+LISTED_FIELDS_NAME_SEARCHES = frozenset({"odoo.addons.base.models.res_partner"})
+
 MAX_COMMANDS = 100
 MAX_COMMAND_DEPTH = 5
 
@@ -268,13 +273,18 @@ class OdooMcpServer(models.AbstractModel):
         )
 
     @api.model
-    def _field_hidden(self, model, name):
-        """Whether the administrator has hidden this field of the model (Hidden Fields of its exposure)."""
+    def _hidden_fields(self, model):
+        """The fields of the model the administrator has hidden (Hidden Fields of its exposure)."""
         def load():
             exposure = once_per_call("exposures", self.env["odoo_mcp.model"]._exposures).get(model)
             return exposure._hidden_field_names() if exposure else frozenset()
 
-        return name in once_per_call(("hidden", model), load)
+        return once_per_call(("hidden", model), load)
+
+    @api.model
+    def _field_hidden(self, model, name):
+        """Whether the administrator has hidden this field of the model."""
+        return name in self._hidden_fields(model)
 
     @api.model
     def _field_origins(self, field):
@@ -334,6 +344,35 @@ class OdooMcpServer(models.AbstractModel):
                     f"available. Filter on one field instead, for example {example}.",
                     audit=f"Search by name reaches the hidden field {name}",
                 )
+        # A model can search by name in code of its own: product.product also looks into the
+        # internal reference and the barcode, which _rec_names_search does not list. Which
+        # fields such code reads cannot be told, so a model with hidden fields gets no
+        # search by name at all then.
+        if self._hidden_fields(Model._name) and self._searches_names_itself(Model):
+            example = f"{prefix}{Model._rec_name or 'id'}"
+            raise Denied(
+                f"A search by the name of {Model._name} is not available: this model looks into fields of its own "
+                f"choice for it, and the administrator has hidden some of its fields. Filter on one field instead, "
+                f"for example {example}.",
+                audit="Search by name on a model with hidden fields and a name search of its own",
+            )
+
+    @api.model
+    def _searches_names_itself(self, Model):
+        """Whether code of the model decides which fields a search by name looks into.
+
+        True as soon as any class of the model defines ``_search_display_name``,
+        except the model "base" (``BaseModel`` and what modules add to every
+        model) and the definitions in ``LISTED_FIELDS_NAME_SEARCHES``. A module
+        that overrides one of those again brings a class of its own and counts.
+        """
+        everywhere = set(type(self.env["base"]).mro())
+        return any(
+            "_search_display_name" in vars(cls)
+            and cls not in everywhere
+            and cls.__module__ not in LISTED_FIELDS_NAME_SEARCHES
+            for cls in type(Model).mro()
+        )
 
     @api.model
     def _check_searchable(self, Model, field):
