@@ -5,6 +5,7 @@
     "author": "Florian Wöhrl",
     "website": "https://github.com/woehrl/odoo-mcp-provider",
     "support": "fw@woehrl.biz",
+    "images": ["static/description/cover.png"],
     "license": "LGPL-3",
     "category": "Productivity",
     "depends": ["odoo_mcp_provider", "odoo_oidc_provider"],

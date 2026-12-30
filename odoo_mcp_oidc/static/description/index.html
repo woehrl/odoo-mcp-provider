@@ -1,0 +1,99 @@
+<section class="container py-5">
+    <div class="text-center">
+        <h1 style="color:#875A7B; font-weight:700;">AI assistants sign in with the Odoo account of their user</h1>
+        <p class="lead mt-3">
+            This module adds a sign-in with OAuth 2.1 to the module <i>MCP Server</i>.
+            Each person signs in to Odoo in the browser and allows the access. Nobody copies an API key.
+        </p>
+        <p class="text-muted">Free and open source (LGPL-3). Odoo Community and Enterprise, on your own server or on Odoo.sh.</p>
+        <img class="img-fluid mt-3" src="flow.png" alt="The AI assistant sends the user to Odoo, the user signs in and allows access, the assistant receives a token and works with the rights of this user"/>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <h4 style="color:#875A7B;">Everybody as themselves</h4>
+            <p>One connection for the whole team, and still every person works with their own access rights. The audit log names them.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <h4 style="color:#875A7B;">Tokens for this server only</h4>
+            <p>The MCP server accepts a token only if it was issued for it. Tokens of your other applications are refused.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <h4 style="color:#875A7B;">Access ends when you say so</h4>
+            <p>Disconnect an assistant for everybody with one click, or take access away from one user. It takes effect with the next request.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">The user decides</h2>
+    <p class="text-center">Odoo asks before an assistant is connected.</p>
+    <img class="img-fluid border" src="screenshot_consent.png" alt="Page on which the user allows or denies the access of the assistant"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Register the assistant once</h2>
+    <p class="text-center">An administrator registers the assistant and chooses who may use it.</p>
+    <img class="img-fluid border" src="screenshot_client.png" alt="Form of a registered assistant with the permitted group and the address of the MCP server"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Setup in three steps</h2>
+    <div class="row mt-3">
+        <div class="col-md-4 mb-3">
+            <h4>1. Install</h4>
+            <p>Install this module together with <i>MCP Server</i> and <i>OpenID Connect Provider</i>. Give your users access and add the models an assistant may work with.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <h4>2. Register</h4>
+            <p>Create a client with the redirect address of your assistant, the scope <code>mcp</code> and this Access Token Audience:<br/><code>https://your-odoo/mcp</code></p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <h4>3. Connect</h4>
+            <p>Enter the same address, the client ID and the secret in the assistant. Each user then signs in with their own Odoo account.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">What you need, and what it does not do</h2>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <h4>Requirements</h4>
+            <ul>
+                <li>The free modules <i>MCP Server</i> and <i>OpenID Connect Provider</i>, in the same database and in their current versions</li>
+                <li>Odoo on your own server or on Odoo.sh. Odoo Online does not accept modules with Python code.</li>
+                <li>The Python package <code>PyJWT</code>, version 2.8 or later, for the OpenID Connect Provider</li>
+                <li>HTTPS. Behind a reverse proxy, set <code>proxy_mode = True</code></li>
+                <li>An assistant that lets you enter a client ID</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h4>Not included</h4>
+            <ul>
+                <li>Assistants that register themselves (dynamic client registration). An administrator registers each one.</li>
+                <li>Sign-in through another identity provider. Odoo itself is the one that signs users in.</li>
+                <li>Access for portal users</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Questions</h2>
+    <h5 class="mt-4">Which assistants work with it?</h5>
+    <p>The module is new. Automatic tests go through the sign-in and the calls on Odoo 18 and 19, but it has not been tried with a real assistant yet. Try it on a staging database first.</p>
+    <h5 class="mt-4">Do API keys still work?</h5>
+    <p>Yes. The module adds a second way to sign in and changes nothing about the first.</p>
+    <h5 class="mt-4">What can an assistant see after the sign-in?</h5>
+    <p>The same as with an API key: only the models you exposed, and only what the user may see. Users also need the group <i>MCP Access</i>.</p>
+    <h5 class="mt-4">Why is there no version for Odoo 20?</h5>
+    <p>Odoo 20 Enterprise has its own MCP server.</p>
+</section>
+
+<section class="container py-5 text-center">
+    <h2 style="color:#875A7B;">Contact</h2>
+    <p>Questions, a bug, or help with the setup: <a href="mailto:fw@woehrl.biz">fw@woehrl.biz</a></p>
+</section>

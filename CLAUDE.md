@@ -9,19 +9,21 @@ limited further by what an administrator exposes. Start with `README.md`, `docs/
 ## Current State
 
 - **New** (2026-12-30): not installed on a production or staging database.
-- **Runs on Odoo 18.0 and 19.0**: 70 Odoo tests pass on each, in the official
+- **Runs on Odoo 18.0 and 19.0**: 71 Odoo tests pass on each, in the official
   Docker images, also with `sale_management` installed.
 - **The protocol core is verified**: `pytest` (448 tests), ruff, bandit and
   pip-audit pass.
 - **Checked with real clients**: Claude Code 2.1.358 and the MCP Inspector
-  2.21.0 against Odoo 18 and 19 in Docker over plain http. Not part of the
-  repository; repeat it after changes to the protocol core or the tool schemas.
+  2.21.0 against Odoo 18 and 19 in Docker over plain http; Claude Code, Claude
+  Desktop and claude.ai against Odoo 19 over https without a proxy (by the
+  maintainer). Not part of the repository; repeat it after changes to the
+  protocol core or the tool schemas.
 - **Reviewed** for security and for protocol and correctness. The findings are
   fixed and tested; `docs/security.md` records what is deliberately left open.
 - **Views opened in a browser on Odoo 18 and 19**: settings, exposed models,
   events, the API key dialog; the access group on 18 only.
-- **Store page** (`static/description/index.html`, English, for the Odoo Apps
-  store): images from the module only, links only to `mailto:` addresses. The
+- **Store pages** (`static/description/index.html` in both modules, English, for
+  the Odoo Apps store, which reads both branches daily: a push goes live): images from the module only, links only to `mailto:` addresses. The
   screenshots show demo data of the branch's own series; do not overwrite them
   when merging forward.
 - **Changed after a third review (2026-12-30)**: the pre-commit hooks of a
@@ -36,9 +38,7 @@ limited further by what an administrator exposes. Start with `README.md`, `docs/
   from reaching them in `_check_name_search`: by the fields Odoo lists, and by
   refusing it on a model that has hidden fields and defines
   `_search_display_name` itself (`_searches_names_itself`; contacts excepted,
-  see `LISTED_FIELDS_NAME_SEARCHES`). **The test for this last rule
-  (`test_hidden_fields_and_a_name_search_of_the_model_itself`, 2026-12-30) has
-  not been run yet.**
+  see `LISTED_FIELDS_NAME_SEARCHES`).
 - **Names**: module `odoo_mcp_provider`, repository and server name told to
   clients `odoo-mcp-provider`, app and menu *MCP Server* (what users look for),
   models, system parameters and the scope of the keys `odoo_mcp`.
@@ -54,8 +54,8 @@ limited further by what an administrator exposes. Start with `README.md`, `docs/
   `models/server.py`. Its tests need both repositories on the addons path and
   `PyJWT`; GitHub Actions does not run them. Not tried with a real client. See
   `docs/oauth.md`.
-- **Not verified**: a TLS proxy with `proxy_mode`, a client connecting from the
-  cloud, multi-database hosts, real parallel load.
+- **Not verified**: a TLS proxy with `proxy_mode`, multi-database hosts, real
+  parallel load.
 - There is no `20.0` branch on purpose: Odoo 20 Enterprise ships its own MCP
   server.
 

@@ -110,13 +110,13 @@
                 <li>Odoo on your own server or on Odoo.sh. Odoo Online does not accept modules with Python code.</li>
                 <li>No additional Python packages</li>
                 <li>HTTPS. Behind a reverse proxy, set <code>proxy_mode = True</code></li>
-                <li>An MCP client that can send an API key in a header</li>
+                <li>An MCP client that can send an API key in a header, or sign in with OAuth through the additional free module</li>
             </ul>
         </div>
         <div class="col-md-6">
             <h4>Not included</h4>
             <ul>
-                <li>OAuth. ChatGPT needs it and cannot connect.</li>
+                <li>Sign-in with OAuth. The free module <i>MCP Server: OAuth Sign-In</i> adds it. ChatGPT needs it; this has not been tried yet.</li>
                 <li>An AI model or a chat window in Odoo. The assistant is a separate program with its own costs.</li>
                 <li>Content of files and attachments</li>
                 <li>Access for portal users</li>
@@ -129,7 +129,7 @@
 <section class="container py-4">
     <h2 class="text-center" style="color:#875A7B;">Questions</h2>
     <h5 class="mt-4">Which assistants work with it?</h5>
-    <p>It was tested with Claude Code and the MCP Inspector. Other clients that can send an API key should work too. The documentation has examples for Claude Desktop, Cursor, VS Code and Gemini CLI, which have not been tried yet.</p>
+    <p>It was tested with Claude Code, Claude Desktop, claude.ai and the MCP Inspector. Other clients that can send an API key should work too. The documentation has examples for Cursor, VS Code and Gemini CLI, which have not been tried yet.</p>
     <h5 class="mt-4">Where does my data go?</h5>
     <p>Everything a tool returns goes to the assistant and so to the provider of its AI model. The module itself sends nothing anywhere else. Expose only what you may pass on.</p>
     <h5 class="mt-4">Can an assistant damage my data?</h5>
