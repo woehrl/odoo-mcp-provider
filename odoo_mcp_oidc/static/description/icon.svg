@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>MCP Server: OAuth Sign-In</title>
+  <rect fill="#f59b30" x="14" y="122" width="176" height="220" rx="30" ry="30"/>
+  <polygon fill="#f59b30" points="52,330 112,330 52,402"/>
+  <polygon fill="#faf7f2" points="102,166 119,215 168,232 119,249 102,298 85,249 36,232 85,215"/>
+  <circle fill="#b0adaa" cx="232" cy="257" r="16"/>
+  <path fill="none" stroke="#a56692" stroke-width="34" d="M322 232 V182 a64 64 0 0 1 128 0 V232"/>
+  <rect fill="#a56692" x="274" y="222" width="224" height="180" rx="30" ry="30"/>
+  <circle fill="#faf7f2" cx="386" cy="294" r="26"/>
+  <polygon fill="#faf7f2" points="376,300 396,300 406,362 366,362"/>
+</svg>

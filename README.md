@@ -16,7 +16,7 @@ proxy.
 **New, not yet used in production.** As of 2026-12-30:
 
 - The module installs on Odoo 18.0 and 19.0 and its test suite passes there
-  (70 tests each, the endpoint called over HTTP, official Docker images), also
+  (71 tests each, the endpoint called over HTTP, official Docker images), also
   with `sale_management` installed, and an earlier state with `mail`,
   `auth_signup` and `hr`.
 - The protocol core has its own suite (448 tests, see *Development*). ruff,
@@ -25,6 +25,8 @@ proxy.
   http on localhost): Claude Code 2.1.358 and the MCP Inspector 2.21.0. They
   listed the tools, searched, aggregated, created and changed contacts, and got
   the expected refusals; the calls appeared in the audit log.
+- Claude Code, Claude Desktop and claude.ai were connected to an Odoo 19.0 over
+  https, without a reverse proxy in front of Odoo, and worked.
 - The code was reviewed three times, for security and for protocol conformance
   and correctness; the findings are fixed and covered by tests.
 - GitHub Actions runs all checks on both branches, including the Odoo tests in
@@ -36,8 +38,9 @@ What has not happened yet:
 
 - Installation on a production or staging database, and use by people.
 - Operation behind a TLS proxy with `proxy_mode` (a test simulates the proxy
-  headers), and a client connecting from the cloud (claude.ai connectors).
-- The clients in `docs/clients.md` other than the two above.
+  headers).
+- The clients in `docs/clients.md` other than those above; Claude Desktop and
+  claude.ai with Odoo 18.0.
 - The MCP conformance suite, a server with several databases and real parallel
   load.
 
